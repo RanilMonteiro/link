@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Open in Outgo</title>
+<style>
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: #150D08;
+    color: #FFF6EF;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 24px;
+    box-sizing: border-box;
+  }
+  h1 { font-size: 22px; margin-bottom: 8px; }
+  p { color: #C9A38C; font-size: 14px; margin-bottom: 28px; }
+  a.btn {
+    display: inline-block;
+    background: #FF5722;
+    color: #1A0D06;
+    font-weight: 800;
+    text-decoration: none;
+    padding: 14px 28px;
+    border-radius: 10px;
+    font-size: 15px;
+  }
+</style>
+</head>
+<body>
+  <h1>Opening Outgo…</h1>
+  <p>If nothing happens, tap the button below.</p>
+  <a class="btn" id="openBtn" href="#">Open in Outgo</a>
+
+  <script>
+    // Reads ?to=event/123 or ?to=profile/abc from the URL and builds the
+    // outgo:// deep link from it. This one page handles every share type
+    // (event, profile, etc.) instead of needing a separate page per type.
+    const params = new URLSearchParams(window.location.search);
+    const target = params.get('to') || '';
+    const deepLink = 'outgo://' + target;
+
+    document.getElementById('openBtn').href = deepLink;
+
+    // Auto-attempt on load — if the app is installed, this fires the
+    // native "Open in Outgo?" prompt immediately, no tap needed. If it's
+    // not installed, nothing visible happens and the button is the
+    // fallback.
+    window.location.href = deepLink;
+  </script>
+</body>
+</html>
